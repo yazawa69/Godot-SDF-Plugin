@@ -2,12 +2,18 @@
 class_name PostProcessRaymarcher
 extends CompositorEffect
 
-# example sdf
+# example sdf (first experiment)
 var params_buffer: RID
 var sdf_transform: Vector3
 var sdf_rotation: Vector3
 var sdf_scaling: Vector3 = Vector3.ONE
 var sdf_color: Color = Color.WHITE
+
+# example node (second experiment)
+var node_buffer: RID
+var sdf_node: PackedByteArray
+var node_count: int
+const MAX_NODES: int = 256
 
 # example light
 var light_buffer: RID
@@ -63,6 +69,8 @@ func _initialize_compute() -> void:
 	# TODO: always create the buffers in init and only update it in _render_callback() or check if .is_valid() in _render_callback()
 	params_buffer = rd.storage_buffer_create(64) # 4^6 byte stores exactly 16 Float32's
 	
+	node_buffer = rd.storage_buffer_create(64*MAX_NODES)
+	
 	# create once for depth sampler
 	var ss := RDSamplerState.new()
 	ss.min_filter = RenderingDevice.SAMPLER_FILTER_NEAREST
@@ -106,7 +114,7 @@ func _render_callback(p_effect_callback_type: EffectCallbackType, p_render_data:
 				uniform.binding = 0
 				uniform.add_id(input_image)
 				
-				# sdf parameters
+				# sdf parameters (first experiment)
 				var params: PackedByteArray = PackedFloat32Array([
 					sdf_transform.x, sdf_transform.y, sdf_transform.z, 0.0,
 					sdf_rotation.x, sdf_rotation.y, sdf_rotation.z, 0.0,
@@ -118,6 +126,13 @@ func _render_callback(p_effect_callback_type: EffectCallbackType, p_render_data:
 				params_uniform.uniform_type = RenderingDevice.UNIFORM_TYPE_STORAGE_BUFFER
 				params_uniform.binding = 1
 				params_uniform.add_id(params_buffer)
+				
+				# whole sdf csg node (second experiment)
+				rd.buffer_update(node_buffer, 0, sdf_node.size(), sdf_node)
+				var node_uniform := RDUniform.new()
+				node_uniform.uniform_type = RenderingDevice.UNIFORM_TYPE_STORAGE_BUFFER
+				node_uniform.binding = 0
+				node_uniform.add_id(node_buffer)
 				
 				# cam buffer (probably better to do it with push constants)
 				var cam_to_world := Projection(scene_data.get_cam_transform())
@@ -162,11 +177,13 @@ func _render_callback(p_effect_callback_type: EffectCallbackType, p_render_data:
 										l_uniform, depth_uniform]
 				
 				var uniform_set := UniformSetCacheRD.get_cache(shader, 0, bindings)
+				var node_set := UniformSetCacheRD.get_cache(shader, 1, [node_uniform])
 
 				# Run our compute shader.
 				var compute_list := rd.compute_list_begin()
 				rd.compute_list_bind_compute_pipeline(compute_list, pipeline)
 				rd.compute_list_bind_uniform_set(compute_list, uniform_set, 0)
+				rd.compute_list_bind_uniform_set(compute_list, node_set, 1)
 				rd.compute_list_set_push_constant(compute_list, push_constant.to_byte_array(), push_constant.size() * 4)
 				rd.compute_list_dispatch(compute_list, x_groups, y_groups, z_groups)
 				rd.compute_list_end()

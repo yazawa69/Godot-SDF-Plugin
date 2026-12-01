@@ -1,8 +1,6 @@
 #[compute]
 #version 450
 
-#define SPHERE(p, r) (length(p) - r*.5) // .5 to keep godot units
-
 layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
 
 layout(rgba16f, set = 0, binding = 0) uniform image2D color_image;
@@ -32,8 +30,48 @@ layout(push_constant, std430) uniform Params {
 	vec2 reserved;
 } params;
 
+// struct ----
+struct Node{
+    vec3 pos;
+    uint shape;
+    vec3 scale;
+    uint op;
+    vec4 color;
+    float k;
+};
+
+layout(set = 1, binding = 0, std430) restrict buffer NodeData {
+    Node n[];
+}node_data;
+// -----------
+
+// SDF PRIMITIVES -----
+float sdSphere(vec3 p, float r) { 
+    return length(p) -r*.5; // .5 to keep godot units
+} 
+float sdBox(vec3 p, vec3 b) { 
+    vec3 q = abs(p) - b*.5; // .5 to keep godot units
+    return length(max(q,0.0)) + min(max(q.x,max(q.y,q.z)),0.0);
+}
+float sdTorus(vec3 p, vec2 t) {
+    vec2 q = vec2(length(p.xz)-t.x*.75,p.y); // .75 to keep godot units
+    return length(q)-t.y*.25; // and here .25 to keep godot units
+}
+// --------------------
+
+// SDF OPERATORS ------
+float smin(float a, float b, float k) {
+    k *= 1.0;
+    float r = exp2(-a/k) + exp2(-b/k);
+    return -k*log2(r);
+}
+// --------------------
+
 float map(in vec3 pos) {
-    return SPHERE(pos-sdf_params.translation, sdf_params.scaling.x);
+    float d1 = sdSphere(pos-node_data.n[0].pos, node_data.n[0].scale.x);
+    float d2 = sdBox(pos-node_data.n[1].pos, node_data.n[1].scale);
+
+    return smin(d1, d2, node_data.n[0].k);
 }
 
 vec3 calcNormals(in vec3 pos) {
