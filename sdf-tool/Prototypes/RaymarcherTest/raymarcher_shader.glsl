@@ -1,11 +1,12 @@
 #[compute]
 #version 450
+#extension GL_EXT_debug_printf : enable
 
 layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
 
 layout(rgba16f, set = 0, binding = 0) uniform image2D color_image;
 
-layout(set = 0, binding = 1) restrict buffer SDFParams {
+layout(set = 0, binding = 1) restrict buffer SDFParams { // deprecated
     vec3 translation;   float _pad0;
     vec3 rotation;      float _pad1;
     vec3 scaling;       float _pad2;
@@ -30,7 +31,7 @@ layout(push_constant, std430) uniform Params {
 	vec2 reserved;
 } params;
 
-// struct ----
+// sdf struct ----
 struct Node{
     vec3 pos;
     uint shape;
@@ -60,26 +61,56 @@ float sdTorus(vec3 p, vec2 t) {
 // --------------------
 
 // SDF OPERATORS ------
-float smin(float a, float b, float k) {
-    k *= 1.0;
-    float r = exp2(-a/k) + exp2(-b/k);
-    return -k*log2(r);
+float smin(float a, float b, float k) { // quadratic polynomial
+    float h = clamp( 0.5+0.5*(b-a)/k, 0.0, 1.0 );
+    return mix( b, a, h ) - k*h*(1.0-h);
+}
+float smax(float a, float b, float k) {
+    float h = clamp( 0.5 - 0.5*(b-a)/k, 0.0, 1.0 );
+    return mix( b, a, h ) + k*h*(1.0-h);
+}
+float smoothSubtraction(float a, float b, float k) {
+    float h = clamp( 0.5 - 0.5*(b+a)/k, 0.0, 1.0 );
+    return mix( b, -a, h ) + k*h*(1.0-h);
 }
 // --------------------
 
-float map(in vec3 pos) {
-    float d1 = sdSphere(pos-node_data.n[0].pos, node_data.n[0].scale.x);
-    float d2 = sdBox(pos-node_data.n[1].pos, node_data.n[1].scale);
+vec2 map(in vec3 pos) {
+    float col_id = 0.0;
+    float d = 1e10;
+    for (int i=0; i<2; i++) {
+        float d_temp = 1e10;
+        switch(node_data.n[i].shape) {
+            case 0: d_temp = sdSphere(pos-node_data.n[i].pos, node_data.n[i].scale.x); break;
+            case 1: d_temp = sdBox(pos-node_data.n[i].pos, node_data.n[i].scale); break;
+            case 2: d_temp = sdTorus(pos-node_data.n[i].pos, node_data.n[i].scale.xy); break;
+            default: break;
+        }
+        switch(node_data.n[i].op) {
+            case 0: d = min(d, d_temp); break;
+            case 1: d = max(d, d_temp); break;
+            case 2: d = max(-d, d_temp); break;
+            case 3: d = smin(d, d_temp, node_data.n[i].k); break;
+            case 4: d = smax(d, d_temp, node_data.n[i].k); break;
+            case 5: d = smoothSubtraction(d, d_temp, node_data.n[i].k); break;
+            default: break;
+        }
+        col_id = smoothstep(0, node_data.n[i].k, d_temp-d);
+    }
 
-    return smin(d1, d2, node_data.n[0].k);
+    if (gl_GlobalInvocationID.xy == uvec2(400, 300)){
+        debugPrintfEXT("d = %f", d);
+    }
+
+    return vec2(d, col_id);
 }
 
 vec3 calcNormals(in vec3 pos) {
     const float eps = 0.0001;
     const vec2 h = vec2(eps, 0);
-    return normalize(vec3(map(pos+h.xyy)-map(pos-h.xyy),
-                          map(pos+h.yxy)-map(pos-h.yxy),
-                          map(pos+h.yyx)-map(pos-h.yyx)
+    return normalize(vec3(map(pos+h.xyy).x-map(pos-h.xyy).x,
+                          map(pos+h.yxy).x-map(pos-h.yxy).x,
+                          map(pos+h.yyx).x-map(pos-h.yyx).x
                          ));
 }
 
@@ -120,19 +151,20 @@ void main() {
         tmax = min(tmax, scene_t);
     }
     
-    vec4 col = vec4(0.0, 0.0, 0.0, 0.0);
-
     // raymarch loop
-    float t = 0;
+    float t = 0.0;
+    float blend = -1.0;
     for (int i=0; i<80; i++) {
         vec3 pos = ro + rd * t; // parametrized line
-        float d = map(pos);
-        if (d<.0001) break;
-        t += d;
+        vec2 d = map(pos);
+        blend = d.y;
+        if (d.x<.0001) break;
+        t += d.x;
         if (t>tmax) break;
     }
 
     // coloring
+    vec4 col = vec4(0.0, 0.0, 0.0, 0.0);
     //TODO: use hit flag instead of t<tmax, because at grazing angles we get black outlines
     if (t<tmax) {
         vec3 pos = ro + rd * t;
@@ -141,10 +173,11 @@ void main() {
         float light_diff = clamp(dot(dir_light.dir, normal), 0.0, 1.0);
         float sky_diff = clamp(0.25 + 0.5 * dot(normal, vec3(0.0, 1.0, 0.0)), 0.0, 1.0);
 
-        col = sdf_params.color;
+        col = mix(node_data.n[1].color, node_data.n[0].color, blend);
+        vec4 col2 = col;
         col.rgb *= dir_light.col * light_diff;
         col.rgb += vec3(0.0, 0.0, 0.01) * sky_diff;
-        col.rgb += .15*sdf_params.color.rgb;
+        col.rgb += .15*col2.rgb;
         col.rgb *= dir_light.intensity;
     }
 

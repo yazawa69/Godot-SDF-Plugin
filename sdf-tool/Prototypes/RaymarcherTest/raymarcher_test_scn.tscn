@@ -60,12 +60,11 @@ albedo_color = Color(0.95686275, 0.12941177, 0.08235294, 1)
 
 [sub_resource type="SphereMesh" id="SphereMesh_abqvh"]
 
-[sub_resource type="TorusMesh" id="TorusMesh_hel1a"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ot1in"]
+albedo_color = Color(0.728339, 8.499891e-05, 0.60205793, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r7oyd"]
-albedo_color = Color(0.9098039, 0.10980392, 0, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_07a8y"]
+albedo_color = Color(1, 0.09803922, 0.05490196, 1)
 
 [node name="raymarcher_test_scn" type="Node3D" unique_id=1380609366]
 
@@ -75,7 +74,7 @@ compositor = SubResource("Compositor_i3k7r")
 script = ExtResource("1_ot1in")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1582958787]
-transform = Transform3D(0.89048374, -0.0861215, -0.44679022, 0.42645848, 0.50034916, 0.75351423, 0.15865767, -0.8615298, 0.4822805, 0, 5.1009493, 0)
+transform = Transform3D(0.94005984, -0.2753985, -0.20110485, 0.34093612, 0.77126396, 0.5375077, 0.0070760883, -0.5738533, 0.8189276, 0.34488487, 5.1009493, 0.24635553)
 
 [node name="MeshObjects" type="Node3D" parent="." unique_id=693521995]
 metadata/_edit_lock_ = true
@@ -103,9 +102,6 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -0.507874, 1.0031953, -1.8618
 material_override = SubResource("StandardMaterial3D_huaw2")
 mesh = SubResource("SphereMesh_abqvh")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshObjects" unique_id=488184914]
-mesh = SubResource("TorusMesh_hel1a")
-
 [node name="SDFSphere_Prototype" type="GeometryInstance3D" parent="." unique_id=1509255311]
 unique_name_in_owner = false
 process_mode = 0
@@ -115,7 +111,43 @@ process_thread_group = 0
 physics_interpolation_mode = 0
 auto_translate_mode = 0
 editor_description = ""
-transform = Transform3D(0.165, 0, 0, 0, 1, -8.742278e-08, 0, 8.742278e-08, 1, 2.5412095, 1.1347929, 1.8113271)
+transform = Transform3D(1.34, 0, 0, 0, 1, 0, 0, 0, 1, 0.9410813, 0.8497716, 1.5325471)
+rotation_edit_mode = 0
+rotation_order = 2
+top_level = false
+visible = true
+visibility_parent = NodePath("")
+layers = 0
+sorting_offset = 0.0
+sorting_use_aabb_center = true
+material_override = SubResource("StandardMaterial3D_ot1in")
+material_overlay = null
+transparency = 0.0
+cast_shadow = 1
+extra_cull_margin = 0.0
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+lod_bias = 0.001
+ignore_occlusion_culling = false
+gi_mode = 1
+gi_lightmap_texel_scale = 1.0
+visibility_range_begin = 0.0
+visibility_range_begin_margin = 0.0
+visibility_range_end = 0.0
+visibility_range_end_margin = 0.0
+visibility_range_fade_mode = 0
+script = ExtResource("6_huaw2")
+metadata/_custom_type_script = "uid://cgi501bgeasmm"
+
+[node name="SDFBox_Prototype" type="GeometryInstance3D" parent="." unique_id=1579404237]
+unique_name_in_owner = false
+process_mode = 0
+process_priority = 0
+process_physics_priority = 0
+process_thread_group = 0
+physics_interpolation_mode = 0
+auto_translate_mode = 0
+editor_description = ""
+transform = Transform3D(2.3, 0, 0, 0, 0.87, 0, 0, 0, 1.985, 0.82360184, 0.21608269, 1.5449461)
 rotation_edit_mode = 0
 rotation_order = 2
 top_level = false
@@ -140,44 +172,9 @@ visibility_range_end = 0.0
 visibility_range_end_margin = 0.0
 visibility_range_fade_mode = 0
 script = ExtResource("6_huaw2")
-k = 0.41
-metadata/_custom_type_script = "uid://cgi501bgeasmm"
-
-[node name="SDFBox_Prototype" type="GeometryInstance3D" parent="." unique_id=329451779]
-unique_name_in_owner = false
-process_mode = 0
-process_priority = 0
-process_physics_priority = 0
-process_thread_group = 0
-physics_interpolation_mode = 0
-auto_translate_mode = 0
-editor_description = ""
-transform = Transform3D(1.7599843, 0, 1.838243, 0, 0.78, 0, -1.9610406, 0, 1.6497766, 0.7710788, 0.016863108, 1.6460719)
-rotation_edit_mode = 0
-rotation_order = 2
-top_level = false
-visible = true
-visibility_parent = NodePath("")
-layers = 1
-sorting_offset = 0.0
-sorting_use_aabb_center = true
-material_override = SubResource("StandardMaterial3D_07a8y")
-material_overlay = null
-transparency = 0.0
-cast_shadow = 1
-extra_cull_margin = 0.0
-custom_aabb = AABB(0, 0, 0, 0, 0, 0)
-lod_bias = 1.0
-ignore_occlusion_culling = false
-gi_mode = 1
-gi_lightmap_texel_scale = 1.0
-visibility_range_begin = 0.0
-visibility_range_begin_margin = 0.0
-visibility_range_end = 0.0
-visibility_range_end_margin = 0.0
-visibility_range_fade_mode = 0
-script = ExtResource("6_huaw2")
 shape = 1
+operation = 3
+k = 0.47
 metadata/_custom_type_script = "uid://cgi501bgeasmm"
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1595831040]

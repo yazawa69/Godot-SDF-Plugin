@@ -20,6 +20,7 @@ func _process(delta):
 	_raymarchEffect.sdf_scaling = sdf_sphere_prototype.scale
 	_raymarchEffect.sdf_color = sdf_sphere_prototype.material_override.albedo_color
 	
+	# lighting
 	_raymarchEffect.light_direction = directional_light_3d.global_transform.basis.z
 	var lcol = directional_light_3d.light_color
 	_raymarchEffect.light_color = Vector3(lcol.r, lcol.g, lcol.b)
