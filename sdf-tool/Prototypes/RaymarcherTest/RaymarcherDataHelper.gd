@@ -2,8 +2,11 @@
 extends WorldEnvironment
 
 @onready var directional_light_3d = $"../DirectionalLight3D"
-@onready var sdf_sphere_prototype = $"../SDFSphere_Prototype"
-@onready var sdf_box_prototype = $"../SDFBox_Prototype"
+@onready var sdf_sphere_prototype = $"../SDFTree/SDFOperation_Prototype/SDFSphere_Prototype"
+@onready var sdf_box_prototype = $"../SDFTree/SDFOperation_Prototype/SDFBox_Prototype"
+@onready var sdf_operation_prototype = $"../SDFTree/SDFOperation_Prototype"
+
+
 
 var _raymarchEffect: PostProcessRaymarcher
 
@@ -31,8 +34,8 @@ func _process(delta):
 	var scale: Vector3 = sdf_sphere_prototype.scale
 	var col: Color = sdf_sphere_prototype.material_override.albedo_color
 	var shape: int = sdf_sphere_prototype.shape
-	var op: int = sdf_sphere_prototype.operation
-	var k: float = sdf_sphere_prototype.k
+	var op: int = sdf_operation_prototype.operation
+	var k: float = sdf_operation_prototype.k
 	
 	var node_bytes := PackedByteArray()
 	node_bytes.append_array(pack_node(pos, scale, col, shape, op, k))
@@ -41,8 +44,8 @@ func _process(delta):
 	scale = sdf_box_prototype.scale
 	col = sdf_box_prototype.material_override.albedo_color
 	shape = sdf_box_prototype.shape
-	op = sdf_box_prototype.operation
-	k = sdf_box_prototype.k
+	op = sdf_operation_prototype.operation
+	k = sdf_operation_prototype.k
 	
 	node_bytes.append_array(pack_node(pos, scale, col, shape, op, k))
 	

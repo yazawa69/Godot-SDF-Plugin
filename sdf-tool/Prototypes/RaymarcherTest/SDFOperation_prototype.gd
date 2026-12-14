@@ -1,8 +1,5 @@
-extends GeometryInstance3D
-class_name SDFSphere_Prototype
-
-enum Shape {Sphere, Box, Torus}
-@export var shape: Shape
+extends Node3D
+class_name SDFOperation_Prototype
 
 enum Operation {Union, Intersection, Subtraction, SmoothUnion, SmoothIntersection, SmoothSubtraction }
 @export var operation: Operation

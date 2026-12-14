@@ -5,7 +5,8 @@
 [ext_resource type="Script" uid="uid://dar6m2cjg4qka" path="res://Prototypes/RaymarcherTest/RaymarcherDataHelper.gd" id="1_ot1in"]
 [ext_resource type="Texture2D" uid="uid://dgrtkvl4ntgcd" path="res://GridPlaceholderTextures/Grid_1x1_Blue.png" id="2_eujvx"]
 [ext_resource type="Texture2D" uid="uid://c80uxf4gbnw6l" path="res://GridPlaceholderTextures/Grid_1x1_Purple.png" id="3_ot1in"]
-[ext_resource type="Script" uid="uid://cgi501bgeasmm" path="res://Prototypes/RaymarcherTest/SDFSphereData_prototype.gd" id="6_huaw2"]
+[ext_resource type="Script" uid="uid://djfm3r4uwejf6" path="res://Prototypes/RaymarcherTest/SDFOperation_prototype.gd" id="6_16ubb"]
+[ext_resource type="Script" uid="uid://cgi501bgeasmm" path="res://Prototypes/RaymarcherTest/SDFData_prototype.gd" id="6_huaw2"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8451u"]
 sky_top_color = Color(0.11975629, 0.60988355, 0.99999994, 1)
@@ -61,7 +62,7 @@ albedo_color = Color(0.95686275, 0.12941177, 0.08235294, 1)
 [sub_resource type="SphereMesh" id="SphereMesh_abqvh"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ot1in"]
-albedo_color = Color(0.728339, 8.499891e-05, 0.60205793, 1)
+albedo_color = Color(0.7294118, 0, 0.6039216, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r7oyd"]
 albedo_color = Color(1, 0.09803922, 0.05490196, 1)
@@ -74,7 +75,7 @@ compositor = SubResource("Compositor_i3k7r")
 script = ExtResource("1_ot1in")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1582958787]
-transform = Transform3D(0.94005984, -0.2753985, -0.20110485, 0.34093612, 0.77126396, 0.5375077, 0.0070760883, -0.5738533, 0.8189276, 0.34488487, 5.1009493, 0.24635553)
+transform = Transform3D(0.5440495, -0.6281621, 0.55625755, 0.3409361, 0.7712639, 0.5375076, -0.7666633, -0.10278262, 0.6337689, 0.34488487, 5.1009493, 0.24635553)
 
 [node name="MeshObjects" type="Node3D" parent="." unique_id=693521995]
 metadata/_edit_lock_ = true
@@ -102,7 +103,15 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -0.507874, 1.0031953, -1.8618
 material_override = SubResource("StandardMaterial3D_huaw2")
 mesh = SubResource("SphereMesh_abqvh")
 
-[node name="SDFSphere_Prototype" type="GeometryInstance3D" parent="." unique_id=1509255311]
+[node name="SDFTree" type="Node3D" parent="." unique_id=183989164]
+
+[node name="SDFOperation_Prototype" type="Node3D" parent="SDFTree" unique_id=467440255]
+script = ExtResource("6_16ubb")
+operation = 5
+k = 0.26
+metadata/_custom_type_script = "uid://djfm3r4uwejf6"
+
+[node name="SDFSphere_Prototype" type="GeometryInstance3D" parent="SDFTree/SDFOperation_Prototype" unique_id=1509255311]
 unique_name_in_owner = false
 process_mode = 0
 process_priority = 0
@@ -111,7 +120,7 @@ process_thread_group = 0
 physics_interpolation_mode = 0
 auto_translate_mode = 0
 editor_description = ""
-transform = Transform3D(1.34, 0, 0, 0, 1, 0, 0, 0, 1, 0.9410813, 0.8497716, 1.5325471)
+transform = Transform3D(1.45, 0, 0, 0, 2.385, 0, 0, 0, 1, 1.8308015, 0.70060754, 1.8563616)
 rotation_edit_mode = 0
 rotation_order = 2
 top_level = false
@@ -136,9 +145,10 @@ visibility_range_end = 0.0
 visibility_range_end_margin = 0.0
 visibility_range_fade_mode = 0
 script = ExtResource("6_huaw2")
+shape = 2
 metadata/_custom_type_script = "uid://cgi501bgeasmm"
 
-[node name="SDFBox_Prototype" type="GeometryInstance3D" parent="." unique_id=1579404237]
+[node name="SDFBox_Prototype" type="GeometryInstance3D" parent="SDFTree/SDFOperation_Prototype" unique_id=1579404237]
 unique_name_in_owner = false
 process_mode = 0
 process_priority = 0
@@ -147,7 +157,7 @@ process_thread_group = 0
 physics_interpolation_mode = 0
 auto_translate_mode = 0
 editor_description = ""
-transform = Transform3D(2.3, 0, 0, 0, 0.87, 0, 0, 0, 1.985, 0.82360184, 0.21608269, 1.5449461)
+transform = Transform3D(4.1851077, 0, 0, 0, 1.4300525, 0, 0, 0, 4.356366, 1.8416377, 0.21608293, 1.8158762)
 rotation_edit_mode = 0
 rotation_order = 2
 top_level = false
@@ -173,8 +183,6 @@ visibility_range_end_margin = 0.0
 visibility_range_fade_mode = 0
 script = ExtResource("6_huaw2")
 shape = 1
-operation = 3
-k = 0.47
 metadata/_custom_type_script = "uid://cgi501bgeasmm"
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1595831040]

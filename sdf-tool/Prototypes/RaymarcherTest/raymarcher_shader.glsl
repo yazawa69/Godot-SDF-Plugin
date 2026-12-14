@@ -98,10 +98,6 @@ vec2 map(in vec3 pos) {
         col_id = smoothstep(0, node_data.n[i].k, d_temp-d);
     }
 
-    if (gl_GlobalInvocationID.xy == uvec2(400, 300)){
-        debugPrintfEXT("d = %f", d);
-    }
-
     return vec2(d, col_id);
 }
 
@@ -154,13 +150,18 @@ void main() {
     // raymarch loop
     float t = 0.0;
     float blend = -1.0;
+    float d_ebug = 1e10;
     for (int i=0; i<80; i++) {
         vec3 pos = ro + rd * t; // parametrized line
         vec2 d = map(pos);
+        d_ebug = d.x;
         blend = d.y;
         if (d.x<.0001) break;
         t += d.x;
         if (t>tmax) break;
+    }
+    if (gl_GlobalInvocationID.xy == uvec2(1000, 900)){
+        debugPrintfEXT("d_ebug = %f", d_ebug);
     }
 
     // coloring
