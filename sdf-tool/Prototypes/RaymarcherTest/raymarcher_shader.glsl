@@ -101,7 +101,7 @@ vec2 map(in vec3 pos) {
     return vec2(d, col_id);
 }
 
-vec3 calcNormals(in vec3 pos) {
+vec3 calcNormals(in vec3 pos) { // maybe only use one sided differentiation for performance gains
     const float eps = 0.0001;
     const vec2 h = vec2(eps, 0);
     return normalize(vec3(map(pos+h.xyy).x-map(pos-h.xyy).x,
