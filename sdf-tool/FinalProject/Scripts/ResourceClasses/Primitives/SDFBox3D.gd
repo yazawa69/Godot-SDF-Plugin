@@ -1,0 +1,2 @@
+extends SDFPrimitive3D
+class_name SDFBox3D

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dlff4trtsixxr"]
+
+[ext_resource type="Script" uid="uid://dpqw422g4vhdh" path="res://FinalProject/Scripts/NodeClasses/SDFRenderer3D.gd" id="1_mfwhp"]
+[ext_resource type="Script" uid="uid://cn88aeyun6whd" path="res://FinalProject/Scripts/NodeClasses/SDFInstance3D.gd" id="2_3ty23"]
+[ext_resource type="Script" uid="uid://drdtpqyhpw3up" path="res://FinalProject/Scripts/NodeClasses/SDFOperator3D.gd" id="2_8k6a5"]
+
+[node name="SDFRenderer3D" type="Node" unique_id=1478592465]
+script = ExtResource("1_mfwhp")
+
+[node name="SDFOperator3D" type="Node" parent="." unique_id=877224888]
+script = ExtResource("2_8k6a5")
+metadata/_custom_type_script = "uid://drdtpqyhpw3up"
+
+[node name="SDFInstance3D" type="Node" parent="SDFOperator3D" unique_id=1585477684]
+script = ExtResource("2_3ty23")
+metadata/_custom_type_script = "uid://cn88aeyun6whd"
