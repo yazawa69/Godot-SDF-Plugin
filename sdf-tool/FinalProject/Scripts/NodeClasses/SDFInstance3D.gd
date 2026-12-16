@@ -1,16 +1,8 @@
 @tool
-extends Node
+extends Node3D
 class_name SDFInstance3D
 
 @export var signedDistanceFunction: SDFPrimitive3D
-
-@export_group("Transform")
-@export_custom(PROPERTY_HINT_RANGE, "-99999,99999,0.001,or_less,or_greater,hide_slider,suffix:m")
-var position: Vector3
-@export_custom(PROPERTY_HINT_RANGE, "-360,360,0.1,or_less,or_greater,radians_as_degrees")
-var rotation: Vector3
-@export_custom(PROPERTY_HINT_LINK, "")
-var scale: Vector3 = Vector3.ONE
 
 @export_group("Material")
 @export var material: SDFMaterial3D
@@ -23,7 +15,16 @@ var scale: Vector3 = Vector3.ONE
 @export var twist: float = 0.0
 @export var bend: float = 0.0
 
+const HIDDEN := ["rotation_edit_mode", "rotation_order", "top_level", "visible", "visibility_parent"]
+
 # change inspector based on active toggles
 func _validate_property(property: Dictionary) -> void:
 	if property.name in ["twist", "bend"] and not active:
 		property.usage &= ~PROPERTY_USAGE_EDITOR
+	if property.name in HIDDEN:
+		property.usage &= ~PROPERTY_USAGE_EDITOR
+
+# get aabb size of sdf for editor picking
+func get_pick_size() -> Vector3:
+	if not signedDistanceFunction: return Vector3.ZERO
+	else: return signedDistanceFunction.aabb_size()

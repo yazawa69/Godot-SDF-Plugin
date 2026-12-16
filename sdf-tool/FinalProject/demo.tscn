@@ -26,6 +26,6 @@ compositor = SubResource("Compositor_i3k7r")
 script = ExtResource("2_8k6a5")
 metadata/_custom_type_script = "uid://drdtpqyhpw3up"
 
-[node name="SDFInstance3D" type="Node" parent="SDFOperator3D" unique_id=1585477684]
+[node name="SDFInstance3D" type="Node3D" parent="SDFOperator3D" unique_id=509302972]
 script = ExtResource("2_3ty23")
 metadata/_custom_type_script = "uid://cn88aeyun6whd"
