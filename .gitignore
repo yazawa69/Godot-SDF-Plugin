@@ -5,7 +5,8 @@
 .import/
 export.cfg
 export_presets.cfg
-sdf-tool/addons/
+sdf-tool/addons/*
+!sdf-tool/addons/sdf-tool/
 
 *.tmp
 
