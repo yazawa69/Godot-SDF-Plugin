@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://bub5yeb6tcoiu"
+path="res://.godot/imported/Spheretracer.glsl-6b4fae4af3fcbc6eb365bc5d0c2c1ba6.res"
+
+[deps]
+
+source_file="res://addons/sdf-tool/Shader/Spheretracer.glsl"
+dest_files=["res://.godot/imported/Spheretracer.glsl-6b4fae4af3fcbc6eb365bc5d0c2c1ba6.res"]
+
+[params]
+
