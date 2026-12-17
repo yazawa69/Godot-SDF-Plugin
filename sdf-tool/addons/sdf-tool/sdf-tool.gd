@@ -32,6 +32,6 @@ class AABBPickGizmo extends EditorNode3DGizmoPlugin:
 		gizmo.clear()
 		var node := gizmo.get_node_3d() as SDFInstance3D
 		var box := BoxMesh.new()
-		box.size = node.get_pick_size()
+		box.size = node.get_editor_pick_size()
 		gizmo.add_collision_triangles(box.generate_triangle_mesh())
 		gizmo.add_mesh(box, get_material("pick", gizmo))

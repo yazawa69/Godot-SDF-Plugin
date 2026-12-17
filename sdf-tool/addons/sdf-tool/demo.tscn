@@ -1,29 +1,31 @@
 [gd_scene format=3 uid="uid://dlff4trtsixxr"]
 
 [ext_resource type="Script" uid="uid://dpqw422g4vhdh" path="res://addons/sdf-tool/Scripts/NodeClasses/SDFRenderer3D.gd" id="1_chkek"]
-[ext_resource type="Script" uid="uid://dptgkqsdx54ik" path="res://addons/sdf-tool/Scripts/ResourceClasses/SpheretracingCompositorEffect.gd" id="2_kxsi2"]
+[ext_resource type="Script" uid="uid://dptgkqsdx54ik" path="res://addons/sdf-tool/Scripts/ResourceClasses/SpheretracingCompositorEffect.gd" id="2_chkek"]
 [ext_resource type="Script" uid="uid://drdtpqyhpw3up" path="res://addons/sdf-tool/Scripts/NodeClasses/SDFOperator3D.gd" id="3_epltw"]
 [ext_resource type="Script" uid="uid://cn88aeyun6whd" path="res://addons/sdf-tool/Scripts/NodeClasses/SDFInstance3D.gd" id="4_ypy3i"]
 
-[sub_resource type="CompositorEffect" id="CompositorEffect_3bi6q"]
+[sub_resource type="CompositorEffect" id="CompositorEffect_kxsi2"]
 resource_local_to_scene = false
 resource_name = ""
 enabled = true
 effect_callback_type = 4
 needs_motion_vectors = false
 needs_normal_roughness = false
-script = ExtResource("2_kxsi2")
-metadata/_custom_type_script = "uid://dptgkqsdx54ik"
+script = ExtResource("2_chkek")
+iterationCount = 80
 
-[sub_resource type="Compositor" id="Compositor_i3k7r"]
-compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_3bi6q")])
+[sub_resource type="Compositor" id="Compositor_epltw"]
+compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_kxsi2")])
 
 [node name="SDFRenderer3D" type="Node" unique_id=1478592465]
 script = ExtResource("1_chkek")
-compositor = SubResource("Compositor_i3k7r")
+compositor = SubResource("Compositor_epltw")
 
-[node name="SDFOperator3D" type="Node" parent="." unique_id=877224888]
+[node name="SDFOperator3D" type="Node3D" parent="." unique_id=849850232]
 script = ExtResource("3_epltw")
+metadata/_custom_type_script = "uid://drdtpqyhpw3up"
 
-[node name="SDFInstance3D" type="Node3D" parent="SDFOperator3D" unique_id=509302972]
+[node name="SDFInstance3D" type="Node3D" parent="SDFOperator3D" unique_id=1612894943]
 script = ExtResource("4_ypy3i")
+metadata/_custom_type_script = "uid://cn88aeyun6whd"
