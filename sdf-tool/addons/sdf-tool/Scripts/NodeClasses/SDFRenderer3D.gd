@@ -12,6 +12,9 @@ class_name SDFRenderer3D
 
 @export var compositor: Compositor
 
+func _init():
+	pass
+
 func _enter_tree():
 	pass
 

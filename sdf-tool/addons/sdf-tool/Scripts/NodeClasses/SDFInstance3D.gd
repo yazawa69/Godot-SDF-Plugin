@@ -29,7 +29,7 @@ func _validate_property(property: Dictionary) -> void:
 		property.usage &= ~PROPERTY_USAGE_EDITOR
 
 # add scene tree warnings
-func _get_configuration_warnings():
+func _get_configuration_warnings() -> PackedStringArray:
 	if signedDistanceFunction == null: return ["SDFInstance3D needs a SDF to render anything. Please add a Signed Distance Function resource to it!"]
 	else: return []
 
